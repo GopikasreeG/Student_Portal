@@ -1,0 +1,59 @@
+<div class="page">
+    <div class="page-head">
+        <h2>Courses</h2>
+        <p class="muted">
+            {{ filtered.length }} of {{ vm.courses.length }} courses<span ng-if="vm.search.q"> matching &ldquo;{{ vm.search.q }}&rdquo;</span>
+        </p>
+    </div>
+
+    <div class="alert error" ng-if="vm.error">{{ vm.error }}</div>
+    <div class="alert ok" ng-if="vm.message">{{ vm.message }}</div>
+
+    <!-- Teacher only: Create / Update -->
+    <form class="card teacher-only course-form" name="courseForm" ng-if="vm.isTeacher"
+          ng-submit="courseForm.$valid && vm.save()" novalidate>
+        <h3>{{ vm.editingId ? 'Edit course' : 'Add course' }}</h3>
+        <div class="form-row">
+            <div class="grow">
+                <label>Title</label>
+                <input type="text" ng-model="vm.form.title" maxlength="150" required>
+            </div>
+            <div class="narrow">
+                <label>Credits (1-10)</label>
+                <input type="number" ng-model="vm.form.credits" min="1" max="10" required>
+            </div>
+        </div>
+        <label>Description</label>
+        <textarea ng-model="vm.form.description" maxlength="1000" rows="2"></textarea>
+        <button class="btn btn-save" type="submit" ng-disabled="courseForm.$invalid">{{ vm.editingId ? 'Update' : 'Add' }}</button>
+        <button class="btn btn-light" type="button" ng-if="vm.editingId" ng-click="vm.cancel()">Cancel</button>
+    </form>
+
+    <!-- Everyone: Read -->
+    <div class="card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Credits</th>
+                    <th class="teacher-only actions-cell" ng-if="vm.isTeacher">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="course-row" ng-repeat="c in vm.courses | filter:vm.search.q as filtered">
+                    <td><strong>{{ c.title }}</strong></td>
+                    <td>{{ c.description }}</td>
+                    <td><span class="chip">{{ c.credits }}</span></td>
+                    <td class="teacher-only actions-cell" ng-if="vm.isTeacher">
+                        <div class="actions">
+                            <button class="btn btn-small btn-edit" type="button" ng-click="vm.edit(c)"><svg class="ico"><use href="#i-edit"/></svg>Edit</button>
+                            <button class="btn btn-small btn-danger btn-delete" type="button" ng-click="vm.remove(c)"><svg class="ico"><use href="#i-trash"/></svg>Delete</button>
+                        </div>
+                    </td>
+                </tr>
+                <tr ng-if="!filtered.length"><td colspan="4" class="hint">{{ vm.courses.length ? 'No courses match your search.' : 'No courses yet.' }}</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>

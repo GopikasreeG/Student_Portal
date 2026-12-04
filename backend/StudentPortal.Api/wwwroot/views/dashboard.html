@@ -1,0 +1,92 @@
+<div class="dash">
+
+  <div class="dash-main">
+
+    <!-- Welcome banner -->
+    <section class="banner">
+      <div class="banner-text">
+        <small>{{ vm.today | date:'fullDate' }}</small>
+        <h1>Welcome back, {{ vm.firstName }}!</h1>
+        <p>{{ vm.isTeacher ? 'Manage your courses from your teacher portal.' : 'Always stay updated in your student portal.' }}</p>
+        <!-- Teacher only -->
+        <a class="pill pill-light teacher-only" href="#!/courses" ng-if="vm.isTeacher">Manage courses</a>
+      </div>
+      <img class="banner-art" src="img/hero.svg" alt="">
+    </section>
+
+    <div class="alert error" ng-if="vm.error" style="margin-top:18px">{{ vm.error }}</div>
+
+    <!-- Overview -->
+    <h3 class="section-title">Overview</h3>
+    <section class="stats">
+      <article class="stat">
+        <div class="stat-ico"><svg class="ico"><use href="#i-book"/></svg></div>
+        <strong class="stat-courses">{{ vm.stats.count }}</strong>
+        <span>Total courses</span>
+      </article>
+      <article class="stat selected">
+        <div class="stat-ico"><svg class="ico"><use href="#i-chart"/></svg></div>
+        <strong class="stat-credits">{{ vm.stats.credits }}</strong>
+        <span>Total credits</span>
+      </article>
+      <article class="stat">
+        <div class="stat-ico"><svg class="ico"><use href="#i-star"/></svg></div>
+        <strong class="stat-average">{{ vm.stats.average }}</strong>
+        <span>Average credits</span>
+      </article>
+    </section>
+
+    <!-- Featured courses -->
+    <div class="section-head">
+      <h3 class="section-title">Courses</h3>
+      <a class="see-all" href="#!/courses">See all</a>
+    </div>
+    <section class="course-cards">
+      <article class="course-card" ng-repeat="c in vm.featured">
+        <div>
+          <h4>{{ c.title }}</h4>
+          <p>{{ c.credits }} credits</p>
+          <button class="pill" type="button" ng-click="vm.view(c)">View</button>
+        </div>
+        <svg class="card-art"><use href="#i-book"/></svg>
+      </article>
+      <p class="hint" ng-if="!vm.loading && !vm.featured.length">No courses yet.</p>
+    </section>
+  </div>
+
+  <!-- Right column -->
+  <aside class="dash-side">
+    <section class="panel profile">
+      <span class="avatar avatar-lg">{{ vm.initials }}</span>
+      <strong>{{ vm.name }}</strong>
+      <small>{{ vm.email }}</small>
+      <span class="badge">{{ vm.role }}</span>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h3 class="section-title" style="margin:0 0 6px">Recently added</h3>
+        <a class="see-all" href="#!/courses">See all</a>
+      </div>
+      <div class="notice" ng-repeat="c in vm.recent">
+        <strong>{{ c.title }}</strong>
+        <p>{{ c.description | limitTo:70 }}<span ng-if="c.description.length > 70">&hellip;</span></p>
+        <button class="link" type="button" ng-click="vm.view(c)">See more</button>
+      </div>
+      <p class="hint" ng-if="!vm.loading && !vm.recent.length">Nothing yet.</p>
+    </section>
+  </aside>
+</div>
+
+<!-- Course details -->
+<div class="modal-backdrop" ng-if="vm.selected" ng-click="vm.close()">
+  <div class="modal" role="dialog" aria-modal="true" ng-click="$event.stopPropagation()">
+    <h3>{{ vm.selected.title }}</h3>
+    <p>{{ vm.selected.description || 'No description provided.' }}</p>
+    <div class="meta">
+      <span class="badge">{{ vm.selected.credits }} credits</span>
+      <span>Added {{ vm.selected.createdAt | date:'mediumDate' }}</span>
+    </div>
+    <button class="pill" type="button" ng-click="vm.close()">Close</button>
+  </div>
+</div>

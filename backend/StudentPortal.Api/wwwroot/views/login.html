@@ -1,0 +1,25 @@
+<div class="auth-layout">
+  <section class="auth-brand">
+    <img class="brand-logo" src="img/logo.svg" alt="">
+    <h1>Student Portal</h1>
+    <p>Browse your courses, track credits and stay up to date, all in one place.</p>
+    <img class="brand-art" src="img/hero.svg" alt="">
+  </section>
+
+  <section class="auth-panel">
+    <h2>Welcome back</h2>
+    <p class="muted">Login to continue to your portal.</p>
+
+    <div class="alert error" ng-if="vm.error">{{ vm.error }}</div>
+
+    <form name="loginForm" ng-submit="loginForm.$valid && vm.submit()" novalidate>
+      <label>Email</label>
+      <input type="email" name="email" ng-model="vm.credentials.email" required>
+      <label>Password</label>
+      <input type="password" name="password" ng-model="vm.credentials.password" required>
+      <button class="btn btn-block" type="submit" ng-disabled="loginForm.$invalid || vm.busy">Login</button>
+    </form>
+
+    <p class="hint">No account? <a href="#!/register">Register</a></p>
+  </section>
+</div>

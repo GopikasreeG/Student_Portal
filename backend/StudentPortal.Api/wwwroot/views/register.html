@@ -1,0 +1,36 @@
+<div class="auth-layout">
+  <section class="auth-brand">
+    <img class="brand-logo" src="img/logo.svg" alt="">
+    <h1>Join the portal</h1>
+    <p>Students can browse every course. Teachers can also add, edit and remove them.</p>
+    <img class="brand-art" src="img/hero.svg" alt="">
+  </section>
+
+  <section class="auth-panel">
+    <h2>Create account</h2>
+    <p class="muted">It only takes a minute.</p>
+
+    <div class="alert error" ng-if="vm.error">{{ vm.error }}</div>
+
+    <form name="regForm" ng-submit="regForm.$valid && vm.submit()" novalidate>
+      <label>Name</label>
+      <input type="text" ng-model="vm.form.name" maxlength="100" required>
+      <label>Date of birth</label>
+      <input type="date" ng-model="vm.form.dob" required>
+      <label>Designation</label>
+      <select ng-model="vm.form.designation" required>
+        <option value="Student">Student</option>
+        <option value="Teacher">Teacher</option>
+      </select>
+      <label>Email</label>
+      <input type="email" ng-model="vm.form.email" required>
+      <label>Password (min 8 characters)</label>
+      <input type="password" ng-model="vm.form.password" ng-minlength="8" required>
+      <label>Confirm password</label>
+      <input type="password" ng-model="vm.form.confirm" required>
+      <button class="btn btn-block" type="submit" ng-disabled="regForm.$invalid || vm.busy">Register</button>
+    </form>
+
+    <p class="hint">Already registered? <a href="#!/login">Login</a></p>
+  </section>
+</div>

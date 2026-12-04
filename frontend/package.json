@@ -1,0 +1,20 @@
+{
+  "name": "student-portal-frontend-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jasmine + Karma unit tests for the AngularJS frontend (served from backend/StudentPortal.Api/wwwroot)",
+  "scripts": {
+    "test": "karma start karma.conf.js --single-run",
+    "test:watch": "karma start karma.conf.js --no-single-run"
+  },
+  "devDependencies": {
+    "angular": "1.8.3",
+    "angular-mocks": "1.8.3",
+    "angular-route": "^1.8.3",
+    "jasmine-core": "^4.6.0",
+    "karma": "^6.4.0",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-jasmine": "^5.1.0",
+    "karma-ng-html2js-preprocessor": "^1.0.0"
+  }
+}
